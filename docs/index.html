@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf9">
+  <meta name="description" content="Цветочная ферма «Лепота» в Подмосковье. Интерактивный пример цветочного каталога.">
+  <title>Лепота — цветочная ферма</title>
+  <link rel="icon" href="flower.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div style="text-align:center;padding:7px;background:#f8e9eb;color:#70233e;font-size:14px">Демонстрация витрины · Заказы здесь не принимаются</div><header>
+    <div class="wrap top">
+      <button class="brand" data-action="home" aria-label="На главную">
+        <img src="flower.svg" alt="" width="47" height="50">
+        <span><b data-farm>Лепота</b><small>цветочная ферма</small></span>
+      </button>
+      <nav class="links" aria-label="Меню">
+        <button data-action="catalog" class="selected">Каталог</button>
+        <button data-action="about">О ферме</button>
+        <button data-action="contact">Контакты</button>
+      </nav>
+      <div class="tools">
+        <button data-action="favorites" aria-label="Избранное"><i data-icon="heart"></i><span class="favnum" hidden></span></button>
+        <button data-action="cart" class="cartbtn" aria-label="Корзина"><i data-icon="bag"></i><span>Корзина</span><b class="qty">0</b></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Цветы с фермы<br><em>в Подмосковье</em></h1>
+      <button class="primary" data-action="catalog"><i data-icon="grid"></i>Смотреть каталог</button>
+    </section>
+    <section id="catalog">
+      <div class="row heading">
+        <h2>Каталог цветов</h2>
+        <div class="options">
+          <button data-action="search" aria-label="Найти цветы" aria-expanded="false" aria-controls="searchbox"><i data-icon="search"></i></button>
+          <label class="sort"><i data-icon="sort"></i><span id="sorting">По умолчанию</span><i data-icon="down"></i>
+            <select id="sort" aria-label="Сортировка">
+              <option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option>
+              <option value="desc">Сначала дороже</option><option value="name">По названию</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="searchbox" hidden><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="Название или оттенок" aria-label="Название или оттенок"><button data-action="search" aria-label="Закрыть поиск"><i data-icon="x"></i></button></div>
+      <div id="filters" role="group" aria-label="Оттенки"></div>
+      <div class="grid" id="items"></div>
+      <p class="note" id="info"></p>
+    </section>
+  </main>
+  <footer class="wrap row"><button data-action="about"><img src="flower.svg" width="25" alt="">О ферме</button><button data-action="contact">Контакты <i data-icon="arrow"></i></button></footer>
+  <nav class="mobile" aria-label="Основное меню">
+    <button data-action="catalog" class="selected"><i data-icon="grid"></i>Каталог</button>
+    <button data-action="favorites"><i data-icon="heart"></i><span class="favnum" hidden></span>Избранное</button>
+    <button data-action="cart"><i data-icon="bag"></i><b class="qty">0</b>Корзина</button>
+    <button data-action="contact"><i data-icon="chat"></i>Контакты</button>
+  </nav>
+  <dialog aria-labelledby="modal-title"><div id="panel"></div></dialog>
+  <div id="live" class="sr" role="status"></div>
+  <noscript>Включите JavaScript, чтобы увидеть каталог и контакты.</noscript>
+</body></html>
